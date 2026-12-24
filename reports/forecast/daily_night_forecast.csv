@@ -1,0 +1,421 @@
+date,city,actual,forecast,ci_low,ci_high,naive_forecast,ets_forecast,series_type
+2026-09-28,All Cities,581.0,,,,,,history
+2026-09-29,All Cities,536.0,,,,,,history
+2026-09-30,All Cities,635.0,,,,,,history
+2026-10-01,All Cities,559.0,,,,,,history
+2026-10-02,All Cities,526.0,,,,,,history
+2026-10-03,All Cities,523.0,,,,,,history
+2026-10-04,All Cities,586.0,,,,,,history
+2026-10-05,All Cities,536.0,,,,,,history
+2026-10-06,All Cities,534.0,,,,,,history
+2026-10-07,All Cities,514.0,,,,,,history
+2026-10-08,All Cities,520.0,,,,,,history
+2026-10-09,All Cities,551.0,,,,,,history
+2026-10-10,All Cities,587.0,,,,,,history
+2026-10-11,All Cities,524.0,,,,,,history
+2026-10-12,All Cities,518.0,,,,,,history
+2026-10-13,All Cities,564.0,,,,,,history
+2026-10-14,All Cities,532.0,,,,,,history
+2026-10-15,All Cities,551.0,,,,,,history
+2026-10-16,All Cities,546.0,,,,,,history
+2026-10-17,All Cities,532.0,,,,,,history
+2026-10-18,All Cities,548.0,,,,,,history
+2026-10-19,All Cities,490.0,,,,,,history
+2026-10-20,All Cities,521.0,,,,,,history
+2026-10-21,All Cities,527.0,,,,,,history
+2026-10-22,All Cities,496.0,,,,,,history
+2026-10-23,All Cities,521.0,,,,,,history
+2026-10-24,All Cities,472.0,,,,,,history
+2026-10-25,All Cities,533.0,,,,,,history
+2026-10-26,All Cities,480.0,,,,,,history
+2026-10-27,All Cities,522.0,,,,,,history
+2026-10-28,All Cities,543.0,,,,,,history
+2026-10-29,All Cities,471.0,,,,,,history
+2026-10-30,All Cities,521.0,,,,,,history
+2026-10-31,All Cities,494.0,,,,,,history
+2026-11-01,All Cities,507.0,,,,,,history
+2026-11-02,All Cities,521.0,,,,,,history
+2026-11-03,All Cities,525.0,,,,,,history
+2026-11-04,All Cities,502.0,,,,,,history
+2026-11-05,All Cities,522.0,,,,,,history
+2026-11-06,All Cities,524.0,,,,,,history
+2026-11-07,All Cities,529.0,,,,,,history
+2026-11-08,All Cities,514.0,,,,,,history
+2026-11-09,All Cities,509.0,,,,,,history
+2026-11-10,All Cities,522.0,,,,,,history
+2026-11-11,All Cities,504.0,,,,,,history
+2026-11-12,All Cities,510.0,,,,,,history
+2026-11-13,All Cities,505.0,,,,,,history
+2026-11-14,All Cities,524.0,,,,,,history
+2026-11-15,All Cities,493.0,,,,,,history
+2026-11-16,All Cities,499.0,,,,,,history
+2026-11-17,All Cities,516.0,,,,,,history
+2026-11-18,All Cities,551.0,,,,,,history
+2026-11-19,All Cities,447.0,,,,,,history
+2026-11-20,All Cities,516.0,,,,,,history
+2026-11-21,All Cities,505.0,,,,,,history
+2026-11-22,All Cities,504.0,,,,,,history
+2026-11-23,All Cities,,495.31,451.16,539.47,499.0,495.31,forecast
+2026-11-24,All Cities,,509.99,464.1,555.87,516.0,509.99,forecast
+2026-11-25,All Cities,,519.66,472.11,567.22,551.0,519.66,forecast
+2026-11-26,All Cities,,491.91,442.74,541.08,447.0,491.91,forecast
+2026-11-27,All Cities,,509.74,459.01,560.47,516.0,509.74,forecast
+2026-11-28,All Cities,,505.25,453.01,557.5,505.0,505.25,forecast
+2026-11-29,All Cities,,511.67,457.96,565.39,504.0,511.67,forecast
+2026-11-30,All Cities,,494.68,439.53,549.83,499.0,494.68,forecast
+2026-12-01,All Cities,,509.39,452.84,565.94,516.0,509.39,forecast
+2026-12-02,All Cities,,519.11,461.2,577.02,551.0,519.11,forecast
+2026-12-03,All Cities,,491.39,432.15,550.63,447.0,491.39,forecast
+2026-12-04,All Cities,,509.25,448.71,569.8,516.0,509.25,forecast
+2026-12-05,All Cities,,504.8,442.98,566.62,505.0,504.8,forecast
+2026-12-06,All Cities,,511.24,448.18,574.31,504.0,511.24,forecast
+2026-12-07,All Cities,,494.28,429.98,558.57,499.0,494.28,forecast
+2026-12-08,All Cities,,509.02,443.52,574.51,516.0,509.02,forecast
+2026-12-09,All Cities,,518.76,452.08,585.43,551.0,518.76,forecast
+2026-12-10,All Cities,,491.06,423.23,558.9,447.0,491.06,forecast
+2026-12-11,All Cities,,508.95,439.97,577.92,516.0,508.95,forecast
+2026-12-12,All Cities,,504.51,434.42,574.61,505.0,504.51,forecast
+2026-12-13,All Cities,,510.98,439.78,582.17,504.0,510.98,forecast
+2026-12-14,All Cities,,494.02,421.74,566.31,499.0,494.02,forecast
+2026-12-15,All Cities,,508.78,435.43,582.14,516.0,508.78,forecast
+2026-12-16,All Cities,,518.54,444.12,592.95,551.0,518.54,forecast
+2026-12-17,All Cities,,490.86,415.41,566.31,447.0,490.86,forecast
+2026-12-18,All Cities,,508.75,432.27,585.23,516.0,508.75,forecast
+2026-12-19,All Cities,,504.33,426.84,581.82,505.0,504.33,forecast
+2026-12-20,All Cities,,510.81,432.32,589.3,504.0,510.81,forecast
+2026-09-28,Bengaluru,203.0,,,,,,history
+2026-09-29,Bengaluru,170.0,,,,,,history
+2026-09-30,Bengaluru,230.0,,,,,,history
+2026-10-01,Bengaluru,186.0,,,,,,history
+2026-10-02,Bengaluru,196.0,,,,,,history
+2026-10-03,Bengaluru,189.0,,,,,,history
+2026-10-04,Bengaluru,213.0,,,,,,history
+2026-10-05,Bengaluru,201.0,,,,,,history
+2026-10-06,Bengaluru,177.0,,,,,,history
+2026-10-07,Bengaluru,178.0,,,,,,history
+2026-10-08,Bengaluru,195.0,,,,,,history
+2026-10-09,Bengaluru,190.0,,,,,,history
+2026-10-10,Bengaluru,197.0,,,,,,history
+2026-10-11,Bengaluru,164.0,,,,,,history
+2026-10-12,Bengaluru,170.0,,,,,,history
+2026-10-13,Bengaluru,213.0,,,,,,history
+2026-10-14,Bengaluru,173.0,,,,,,history
+2026-10-15,Bengaluru,189.0,,,,,,history
+2026-10-16,Bengaluru,181.0,,,,,,history
+2026-10-17,Bengaluru,205.0,,,,,,history
+2026-10-18,Bengaluru,185.0,,,,,,history
+2026-10-19,Bengaluru,170.0,,,,,,history
+2026-10-20,Bengaluru,175.0,,,,,,history
+2026-10-21,Bengaluru,198.0,,,,,,history
+2026-10-22,Bengaluru,163.0,,,,,,history
+2026-10-23,Bengaluru,175.0,,,,,,history
+2026-10-24,Bengaluru,156.0,,,,,,history
+2026-10-25,Bengaluru,184.0,,,,,,history
+2026-10-26,Bengaluru,179.0,,,,,,history
+2026-10-27,Bengaluru,172.0,,,,,,history
+2026-10-28,Bengaluru,178.0,,,,,,history
+2026-10-29,Bengaluru,166.0,,,,,,history
+2026-10-30,Bengaluru,184.0,,,,,,history
+2026-10-31,Bengaluru,184.0,,,,,,history
+2026-11-01,Bengaluru,167.0,,,,,,history
+2026-11-02,Bengaluru,166.0,,,,,,history
+2026-11-03,Bengaluru,193.0,,,,,,history
+2026-11-04,Bengaluru,169.0,,,,,,history
+2026-11-05,Bengaluru,144.0,,,,,,history
+2026-11-06,Bengaluru,176.0,,,,,,history
+2026-11-07,Bengaluru,179.0,,,,,,history
+2026-11-08,Bengaluru,190.0,,,,,,history
+2026-11-09,Bengaluru,145.0,,,,,,history
+2026-11-10,Bengaluru,166.0,,,,,,history
+2026-11-11,Bengaluru,172.0,,,,,,history
+2026-11-12,Bengaluru,171.0,,,,,,history
+2026-11-13,Bengaluru,158.0,,,,,,history
+2026-11-14,Bengaluru,174.0,,,,,,history
+2026-11-15,Bengaluru,188.0,,,,,,history
+2026-11-16,Bengaluru,182.0,,,,,,history
+2026-11-17,Bengaluru,186.0,,,,,,history
+2026-11-18,Bengaluru,173.0,,,,,,history
+2026-11-19,Bengaluru,144.0,,,,,,history
+2026-11-20,Bengaluru,178.0,,,,,,history
+2026-11-21,Bengaluru,182.0,,,,,,history
+2026-11-22,Bengaluru,178.0,,,,,,history
+2026-11-23,Bengaluru,,165.99,140.12,191.87,182.0,165.99,forecast
+2026-11-24,Bengaluru,,171.04,144.15,197.93,186.0,171.04,forecast
+2026-11-25,Bengaluru,,173.97,146.1,201.83,173.0,173.97,forecast
+2026-11-26,Bengaluru,,160.28,131.46,189.09,144.0,160.28,forecast
+2026-11-27,Bengaluru,,170.78,141.05,200.51,178.0,170.78,forecast
+2026-11-28,Bengaluru,,174.74,144.13,205.36,182.0,174.74,forecast
+2026-11-29,Bengaluru,,175.54,144.06,207.02,178.0,175.54,forecast
+2026-11-30,Bengaluru,,165.47,133.15,197.79,182.0,165.47,forecast
+2026-12-01,Bengaluru,,170.55,137.41,203.68,186.0,170.55,forecast
+2026-12-02,Bengaluru,,173.5,139.56,207.43,173.0,173.5,forecast
+2026-12-03,Bengaluru,,159.83,125.12,194.55,144.0,159.83,forecast
+2026-12-04,Bengaluru,,170.36,134.88,205.84,178.0,170.36,forecast
+2026-12-05,Bengaluru,,174.35,138.12,210.57,182.0,174.35,forecast
+2026-12-06,Bengaluru,,175.17,138.21,212.13,178.0,175.17,forecast
+2026-12-07,Bengaluru,,165.12,127.44,202.79,182.0,165.12,forecast
+2026-12-08,Bengaluru,,170.21,131.83,208.59,186.0,170.21,forecast
+2026-12-09,Bengaluru,,173.18,134.11,212.25,173.0,173.18,forecast
+2026-12-10,Bengaluru,,159.53,119.78,199.28,144.0,159.53,forecast
+2026-12-11,Bengaluru,,170.07,129.65,210.49,178.0,170.07,forecast
+2026-12-12,Bengaluru,,174.07,133.0,215.15,182.0,174.07,forecast
+2026-12-13,Bengaluru,,174.91,133.18,216.63,178.0,174.91,forecast
+2026-12-14,Bengaluru,,164.87,122.51,207.23,182.0,164.87,forecast
+2026-12-15,Bengaluru,,169.98,126.99,212.96,186.0,169.98,forecast
+2026-12-16,Bengaluru,,172.96,129.35,216.56,173.0,172.96,forecast
+2026-12-17,Bengaluru,,159.32,115.1,203.54,144.0,159.32,forecast
+2026-12-18,Bengaluru,,169.88,125.06,214.69,178.0,169.88,forecast
+2026-12-19,Bengaluru,,173.89,128.47,219.3,182.0,173.89,forecast
+2026-12-20,Bengaluru,,174.73,128.73,220.73,178.0,174.73,forecast
+2026-09-28,Gurugram,80.0,,,,,,history
+2026-09-29,Gurugram,89.0,,,,,,history
+2026-09-30,Gurugram,99.0,,,,,,history
+2026-10-01,Gurugram,91.0,,,,,,history
+2026-10-02,Gurugram,90.0,,,,,,history
+2026-10-03,Gurugram,92.0,,,,,,history
+2026-10-04,Gurugram,101.0,,,,,,history
+2026-10-05,Gurugram,100.0,,,,,,history
+2026-10-06,Gurugram,103.0,,,,,,history
+2026-10-07,Gurugram,87.0,,,,,,history
+2026-10-08,Gurugram,92.0,,,,,,history
+2026-10-09,Gurugram,104.0,,,,,,history
+2026-10-10,Gurugram,99.0,,,,,,history
+2026-10-11,Gurugram,102.0,,,,,,history
+2026-10-12,Gurugram,90.0,,,,,,history
+2026-10-13,Gurugram,99.0,,,,,,history
+2026-10-14,Gurugram,101.0,,,,,,history
+2026-10-15,Gurugram,102.0,,,,,,history
+2026-10-16,Gurugram,102.0,,,,,,history
+2026-10-17,Gurugram,95.0,,,,,,history
+2026-10-18,Gurugram,97.0,,,,,,history
+2026-10-19,Gurugram,77.0,,,,,,history
+2026-10-20,Gurugram,101.0,,,,,,history
+2026-10-21,Gurugram,94.0,,,,,,history
+2026-10-22,Gurugram,98.0,,,,,,history
+2026-10-23,Gurugram,98.0,,,,,,history
+2026-10-24,Gurugram,91.0,,,,,,history
+2026-10-25,Gurugram,98.0,,,,,,history
+2026-10-26,Gurugram,77.0,,,,,,history
+2026-10-27,Gurugram,99.0,,,,,,history
+2026-10-28,Gurugram,90.0,,,,,,history
+2026-10-29,Gurugram,80.0,,,,,,history
+2026-10-30,Gurugram,98.0,,,,,,history
+2026-10-31,Gurugram,97.0,,,,,,history
+2026-11-01,Gurugram,91.0,,,,,,history
+2026-11-02,Gurugram,100.0,,,,,,history
+2026-11-03,Gurugram,84.0,,,,,,history
+2026-11-04,Gurugram,96.0,,,,,,history
+2026-11-05,Gurugram,105.0,,,,,,history
+2026-11-06,Gurugram,92.0,,,,,,history
+2026-11-07,Gurugram,96.0,,,,,,history
+2026-11-08,Gurugram,81.0,,,,,,history
+2026-11-09,Gurugram,104.0,,,,,,history
+2026-11-10,Gurugram,93.0,,,,,,history
+2026-11-11,Gurugram,91.0,,,,,,history
+2026-11-12,Gurugram,94.0,,,,,,history
+2026-11-13,Gurugram,91.0,,,,,,history
+2026-11-14,Gurugram,99.0,,,,,,history
+2026-11-15,Gurugram,90.0,,,,,,history
+2026-11-16,Gurugram,92.0,,,,,,history
+2026-11-17,Gurugram,79.0,,,,,,history
+2026-11-18,Gurugram,97.0,,,,,,history
+2026-11-19,Gurugram,88.0,,,,,,history
+2026-11-20,Gurugram,98.0,,,,,,history
+2026-11-21,Gurugram,82.0,,,,,,history
+2026-11-22,Gurugram,83.0,,,,,,history
+2026-11-23,Gurugram,,92.0,72.36,111.64,92.0,87.42,forecast
+2026-11-24,Gurugram,,79.0,58.88,99.12,79.0,90.5,forecast
+2026-11-25,Gurugram,,97.0,76.4,117.6,97.0,91.29,forecast
+2026-11-26,Gurugram,,88.0,66.94,109.06,88.0,90.52,forecast
+2026-11-27,Gurugram,,98.0,76.49,119.51,98.0,93.31,forecast
+2026-11-28,Gurugram,,82.0,60.05,103.95,82.0,90.51,forecast
+2026-11-29,Gurugram,,83.0,60.61,105.39,83.0,89.51,forecast
+2026-11-30,Gurugram,,92.0,69.18,114.82,92.0,87.07,forecast
+2026-12-01,Gurugram,,79.0,55.77,102.23,79.0,90.21,forecast
+2026-12-02,Gurugram,,97.0,73.35,120.65,97.0,91.06,forecast
+2026-12-03,Gurugram,,88.0,63.95,112.05,88.0,90.34,forecast
+2026-12-04,Gurugram,,98.0,73.55,122.45,98.0,93.16,forecast
+2026-12-05,Gurugram,,82.0,57.16,106.84,82.0,90.4,forecast
+2026-12-06,Gurugram,,83.0,57.78,108.22,83.0,89.41,forecast
+2026-12-07,Gurugram,,92.0,66.4,117.6,92.0,86.99,forecast
+2026-12-08,Gurugram,,79.0,53.02,104.98,79.0,90.15,forecast
+2026-12-09,Gurugram,,97.0,70.65,123.35,97.0,91.01,forecast
+2026-12-10,Gurugram,,88.0,61.29,114.71,88.0,90.3,forecast
+2026-12-11,Gurugram,,98.0,70.93,125.07,98.0,93.13,forecast
+2026-12-12,Gurugram,,82.0,54.58,109.42,82.0,90.37,forecast
+2026-12-13,Gurugram,,83.0,55.23,110.77,83.0,89.4,forecast
+2026-12-14,Gurugram,,92.0,63.88,120.12,92.0,86.98,forecast
+2026-12-15,Gurugram,,79.0,50.54,107.46,79.0,90.14,forecast
+2026-12-16,Gurugram,,97.0,68.21,125.79,97.0,91.0,forecast
+2026-12-17,Gurugram,,88.0,58.87,117.13,88.0,90.29,forecast
+2026-12-18,Gurugram,,98.0,68.54,127.46,98.0,93.13,forecast
+2026-12-19,Gurugram,,82.0,52.22,111.78,82.0,90.37,forecast
+2026-12-20,Gurugram,,83.0,52.9,113.1,83.0,89.39,forecast
+2026-09-28,Hyderabad,108.0,,,,,,history
+2026-09-29,Hyderabad,86.0,,,,,,history
+2026-09-30,Hyderabad,122.0,,,,,,history
+2026-10-01,Hyderabad,96.0,,,,,,history
+2026-10-02,Hyderabad,84.0,,,,,,history
+2026-10-03,Hyderabad,91.0,,,,,,history
+2026-10-04,Hyderabad,110.0,,,,,,history
+2026-10-05,Hyderabad,79.0,,,,,,history
+2026-10-06,Hyderabad,88.0,,,,,,history
+2026-10-07,Hyderabad,110.0,,,,,,history
+2026-10-08,Hyderabad,78.0,,,,,,history
+2026-10-09,Hyderabad,89.0,,,,,,history
+2026-10-10,Hyderabad,120.0,,,,,,history
+2026-10-11,Hyderabad,85.0,,,,,,history
+2026-10-12,Hyderabad,94.0,,,,,,history
+2026-10-13,Hyderabad,84.0,,,,,,history
+2026-10-14,Hyderabad,114.0,,,,,,history
+2026-10-15,Hyderabad,92.0,,,,,,history
+2026-10-16,Hyderabad,99.0,,,,,,history
+2026-10-17,Hyderabad,79.0,,,,,,history
+2026-10-18,Hyderabad,94.0,,,,,,history
+2026-10-19,Hyderabad,93.0,,,,,,history
+2026-10-20,Hyderabad,91.0,,,,,,history
+2026-10-21,Hyderabad,88.0,,,,,,history
+2026-10-22,Hyderabad,97.0,,,,,,history
+2026-10-23,Hyderabad,90.0,,,,,,history
+2026-10-24,Hyderabad,74.0,,,,,,history
+2026-10-25,Hyderabad,75.0,,,,,,history
+2026-10-26,Hyderabad,79.0,,,,,,history
+2026-10-27,Hyderabad,89.0,,,,,,history
+2026-10-28,Hyderabad,114.0,,,,,,history
+2026-10-29,Hyderabad,83.0,,,,,,history
+2026-10-30,Hyderabad,87.0,,,,,,history
+2026-10-31,Hyderabad,74.0,,,,,,history
+2026-11-01,Hyderabad,88.0,,,,,,history
+2026-11-02,Hyderabad,98.0,,,,,,history
+2026-11-03,Hyderabad,82.0,,,,,,history
+2026-11-04,Hyderabad,84.0,,,,,,history
+2026-11-05,Hyderabad,99.0,,,,,,history
+2026-11-06,Hyderabad,88.0,,,,,,history
+2026-11-07,Hyderabad,89.0,,,,,,history
+2026-11-08,Hyderabad,89.0,,,,,,history
+2026-11-09,Hyderabad,100.0,,,,,,history
+2026-11-10,Hyderabad,74.0,,,,,,history
+2026-11-11,Hyderabad,92.0,,,,,,history
+2026-11-12,Hyderabad,94.0,,,,,,history
+2026-11-13,Hyderabad,85.0,,,,,,history
+2026-11-14,Hyderabad,86.0,,,,,,history
+2026-11-15,Hyderabad,92.0,,,,,,history
+2026-11-16,Hyderabad,83.0,,,,,,history
+2026-11-17,Hyderabad,80.0,,,,,,history
+2026-11-18,Hyderabad,96.0,,,,,,history
+2026-11-19,Hyderabad,84.0,,,,,,history
+2026-11-20,Hyderabad,73.0,,,,,,history
+2026-11-21,Hyderabad,75.0,,,,,,history
+2026-11-22,Hyderabad,94.0,,,,,,history
+2026-11-23,Hyderabad,,86.39,68.45,104.33,83.0,86.39,forecast
+2026-11-24,Hyderabad,,79.14,60.49,97.78,80.0,79.14,forecast
+2026-11-25,Hyderabad,,97.62,78.3,116.94,96.0,97.62,forecast
+2026-11-26,Hyderabad,,85.71,65.74,105.69,84.0,85.71,forecast
+2026-11-27,Hyderabad,,82.42,61.81,103.03,73.0,82.42,forecast
+2026-11-28,Hyderabad,,81.75,60.52,102.98,75.0,81.75,forecast
+2026-11-29,Hyderabad,,86.82,64.99,108.64,94.0,86.82,forecast
+2026-11-30,Hyderabad,,86.07,63.66,108.48,83.0,86.07,forecast
+2026-12-01,Hyderabad,,78.83,55.85,101.8,80.0,78.83,forecast
+2026-12-02,Hyderabad,,97.32,73.79,120.85,96.0,97.32,forecast
+2026-12-03,Hyderabad,,85.43,61.36,109.5,84.0,85.43,forecast
+2026-12-04,Hyderabad,,82.15,57.56,106.75,73.0,82.15,forecast
+2026-12-05,Hyderabad,,81.49,56.38,106.61,75.0,81.49,forecast
+2026-12-06,Hyderabad,,86.57,60.95,112.19,94.0,86.57,forecast
+2026-12-07,Hyderabad,,85.84,59.72,111.95,83.0,85.84,forecast
+2026-12-08,Hyderabad,,78.6,51.99,105.21,80.0,78.6,forecast
+2026-12-09,Hyderabad,,97.11,70.02,124.2,96.0,97.11,forecast
+2026-12-10,Hyderabad,,85.23,57.67,112.79,84.0,85.23,forecast
+2026-12-11,Hyderabad,,81.96,53.94,109.98,73.0,81.96,forecast
+2026-12-12,Hyderabad,,81.31,52.83,109.78,75.0,81.31,forecast
+2026-12-13,Hyderabad,,86.39,57.47,115.32,94.0,86.39,forecast
+2026-12-14,Hyderabad,,85.67,56.3,115.03,83.0,85.67,forecast
+2026-12-15,Hyderabad,,78.44,48.64,108.24,80.0,78.44,forecast
+2026-12-16,Hyderabad,,96.95,66.72,127.18,96.0,96.95,forecast
+2026-12-17,Hyderabad,,85.08,54.42,115.73,84.0,85.08,forecast
+2026-12-18,Hyderabad,,81.82,50.75,112.89,73.0,81.82,forecast
+2026-12-19,Hyderabad,,81.17,49.69,112.66,75.0,81.17,forecast
+2026-12-20,Hyderabad,,86.27,54.38,118.15,94.0,86.27,forecast
+2026-09-28,Mumbai,190.0,,,,,,history
+2026-09-29,Mumbai,191.0,,,,,,history
+2026-09-30,Mumbai,184.0,,,,,,history
+2026-10-01,Mumbai,186.0,,,,,,history
+2026-10-02,Mumbai,156.0,,,,,,history
+2026-10-03,Mumbai,151.0,,,,,,history
+2026-10-04,Mumbai,162.0,,,,,,history
+2026-10-05,Mumbai,156.0,,,,,,history
+2026-10-06,Mumbai,166.0,,,,,,history
+2026-10-07,Mumbai,139.0,,,,,,history
+2026-10-08,Mumbai,155.0,,,,,,history
+2026-10-09,Mumbai,168.0,,,,,,history
+2026-10-10,Mumbai,171.0,,,,,,history
+2026-10-11,Mumbai,173.0,,,,,,history
+2026-10-12,Mumbai,164.0,,,,,,history
+2026-10-13,Mumbai,168.0,,,,,,history
+2026-10-14,Mumbai,144.0,,,,,,history
+2026-10-15,Mumbai,168.0,,,,,,history
+2026-10-16,Mumbai,164.0,,,,,,history
+2026-10-17,Mumbai,153.0,,,,,,history
+2026-10-18,Mumbai,172.0,,,,,,history
+2026-10-19,Mumbai,150.0,,,,,,history
+2026-10-20,Mumbai,154.0,,,,,,history
+2026-10-21,Mumbai,147.0,,,,,,history
+2026-10-22,Mumbai,138.0,,,,,,history
+2026-10-23,Mumbai,158.0,,,,,,history
+2026-10-24,Mumbai,151.0,,,,,,history
+2026-10-25,Mumbai,176.0,,,,,,history
+2026-10-26,Mumbai,145.0,,,,,,history
+2026-10-27,Mumbai,162.0,,,,,,history
+2026-10-28,Mumbai,161.0,,,,,,history
+2026-10-29,Mumbai,142.0,,,,,,history
+2026-10-30,Mumbai,152.0,,,,,,history
+2026-10-31,Mumbai,139.0,,,,,,history
+2026-11-01,Mumbai,161.0,,,,,,history
+2026-11-02,Mumbai,157.0,,,,,,history
+2026-11-03,Mumbai,166.0,,,,,,history
+2026-11-04,Mumbai,153.0,,,,,,history
+2026-11-05,Mumbai,174.0,,,,,,history
+2026-11-06,Mumbai,168.0,,,,,,history
+2026-11-07,Mumbai,165.0,,,,,,history
+2026-11-08,Mumbai,154.0,,,,,,history
+2026-11-09,Mumbai,160.0,,,,,,history
+2026-11-10,Mumbai,189.0,,,,,,history
+2026-11-11,Mumbai,149.0,,,,,,history
+2026-11-12,Mumbai,151.0,,,,,,history
+2026-11-13,Mumbai,171.0,,,,,,history
+2026-11-14,Mumbai,165.0,,,,,,history
+2026-11-15,Mumbai,123.0,,,,,,history
+2026-11-16,Mumbai,142.0,,,,,,history
+2026-11-17,Mumbai,171.0,,,,,,history
+2026-11-18,Mumbai,185.0,,,,,,history
+2026-11-19,Mumbai,131.0,,,,,,history
+2026-11-20,Mumbai,167.0,,,,,,history
+2026-11-21,Mumbai,166.0,,,,,,history
+2026-11-22,Mumbai,149.0,,,,,,history
+2026-11-23,Mumbai,,142.0,107.15,176.85,142.0,152.76,forecast
+2026-11-24,Mumbai,,171.0,135.29,206.71,171.0,166.69,forecast
+2026-11-25,Mumbai,,185.0,148.45,221.55,185.0,154.4,forecast
+2026-11-26,Mumbai,,131.0,93.63,168.37,131.0,152.95,forecast
+2026-11-27,Mumbai,,167.0,128.82,205.18,167.0,160.86,forecast
+2026-11-28,Mumbai,,166.0,127.04,204.96,166.0,155.91,forecast
+2026-11-29,Mumbai,,149.0,109.27,188.73,149.0,157.38,forecast
+2026-11-30,Mumbai,,142.0,101.51,182.49,142.0,152.76,forecast
+2026-12-01,Mumbai,,171.0,129.77,212.23,171.0,166.69,forecast
+2026-12-02,Mumbai,,185.0,143.04,226.96,185.0,154.4,forecast
+2026-12-03,Mumbai,,131.0,88.32,173.68,131.0,152.95,forecast
+2026-12-04,Mumbai,,167.0,123.61,210.39,167.0,160.86,forecast
+2026-12-05,Mumbai,,166.0,121.92,210.08,166.0,155.91,forecast
+2026-12-06,Mumbai,,149.0,104.24,193.76,149.0,157.38,forecast
+2026-12-07,Mumbai,,142.0,96.56,187.44,142.0,152.76,forecast
+2026-12-08,Mumbai,,171.0,124.9,217.1,171.0,166.69,forecast
+2026-12-09,Mumbai,,185.0,138.24,231.76,185.0,154.4,forecast
+2026-12-10,Mumbai,,131.0,83.6,178.4,131.0,152.95,forecast
+2026-12-11,Mumbai,,167.0,118.96,215.04,167.0,160.86,forecast
+2026-12-12,Mumbai,,166.0,117.34,214.66,166.0,155.91,forecast
+2026-12-13,Mumbai,,149.0,99.72,198.28,149.0,157.38,forecast
+2026-12-14,Mumbai,,142.0,92.1,191.9,142.0,152.76,forecast
+2026-12-15,Mumbai,,171.0,120.5,221.5,171.0,166.69,forecast
+2026-12-16,Mumbai,,185.0,133.9,236.1,185.0,154.4,forecast
+2026-12-17,Mumbai,,131.0,79.31,182.69,131.0,152.95,forecast
+2026-12-18,Mumbai,,167.0,114.73,219.27,167.0,160.86,forecast
+2026-12-19,Mumbai,,166.0,113.15,218.85,166.0,155.91,forecast
+2026-12-20,Mumbai,,149.0,95.58,202.42,149.0,157.38,forecast

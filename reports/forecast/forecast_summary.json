@@ -1,0 +1,154 @@
+{
+  "history_days": 56,
+  "history_start": "2026-09-28",
+  "history_end": "2026-11-22",
+  "forecast_start": "2026-11-23",
+  "forecast_end": "2026-12-20",
+  "all_cities_backtest": {
+    "train_days": 42,
+    "test_days": 14,
+    "test_start": "2026-11-09",
+    "test_end": "2026-11-22",
+    "seasonal_naive": {
+      "mae": 19.36,
+      "rmse": 27.33,
+      "mape_pct": 3.91
+    },
+    "ets": {
+      "mae": 15.49,
+      "rmse": 20.27,
+      "mape_pct": 3.12
+    },
+    "winner": "Holt-Winters ETS (damped, seasonal=7)"
+  },
+  "all_cities_backtest_series": {
+    "dates": [
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22"
+    ],
+    "actual": [
+      509.0,
+      522.0,
+      504.0,
+      510.0,
+      505.0,
+      524.0,
+      493.0,
+      499.0,
+      516.0,
+      551.0,
+      447.0,
+      516.0,
+      505.0,
+      504.0
+    ],
+    "pred_naive": [
+      521.0,
+      525.0,
+      502.0,
+      522.0,
+      524.0,
+      529.0,
+      514.0,
+      521.0,
+      525.0,
+      502.0,
+      522.0,
+      524.0,
+      529.0,
+      514.0
+    ],
+    "pred_ets": [
+      496.08,
+      510.39,
+      520.84,
+      500.01,
+      513.14,
+      505.82,
+      519.44,
+      494.79,
+      509.18,
+      519.72,
+      498.97,
+      512.17,
+      504.92,
+      518.6
+    ]
+  },
+  "all_cities_forecast_28d_total": 14157.0,
+  "all_cities_forecast_daily_avg": 505.61,
+  "city_backtests": {
+    "Bengaluru": {
+      "seasonal_naive": {
+        "mae": 10.5,
+        "rmse": 13.99,
+        "mape_pct": 6.29
+      },
+      "ets": {
+        "mae": 10.05,
+        "rmse": 12.02,
+        "mape_pct": 6.06
+      },
+      "winner": "Holt-Winters ETS (damped, seasonal=7)",
+      "forecast_28d_total": 4754.0,
+      "forecast_daily_avg": 169.8
+    },
+    "Gurugram": {
+      "seasonal_naive": {
+        "mae": 6.79,
+        "rmse": 8.23,
+        "mape_pct": 7.56
+      },
+      "ets": {
+        "mae": 6.89,
+        "rmse": 8.75,
+        "mape_pct": 7.82
+      },
+      "winner": "Seasonal Naive (7-day)",
+      "forecast_28d_total": 2476.0,
+      "forecast_daily_avg": 88.43
+    },
+    "Hyderabad": {
+      "seasonal_naive": {
+        "mae": 7.86,
+        "rmse": 9.37,
+        "mape_pct": 9.47
+      },
+      "ets": {
+        "mae": 6.15,
+        "rmse": 7.24,
+        "mape_pct": 7.21
+      },
+      "winner": "Holt-Winters ETS (damped, seasonal=7)",
+      "forecast_28d_total": 2390.0,
+      "forecast_daily_avg": 85.34
+    },
+    "Mumbai": {
+      "seasonal_naive": {
+        "mae": 13.5,
+        "rmse": 19.28,
+        "mape_pct": 9.08
+      },
+      "ets": {
+        "mae": 16.17,
+        "rmse": 19.73,
+        "mape_pct": 10.53
+      },
+      "winner": "Seasonal Naive (7-day)",
+      "forecast_28d_total": 4444.0,
+      "forecast_daily_avg": 158.71
+    }
+  }
+}
