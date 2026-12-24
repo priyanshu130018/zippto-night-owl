@@ -1,0 +1,325 @@
+{
+  "files": {
+    "orders.csv": {
+      "size_bytes": 36922116
+    },
+    "customers.csv": {
+      "size_bytes": 1172579
+    },
+    "stores.csv": {
+      "size_bytes": 628
+    },
+    "riders.csv": {
+      "size_bytes": 4094
+    },
+    "experiment_assignment.csv": {
+      "size_bytes": 1260629
+    },
+    "cost_sheet.json": {
+      "size_bytes": 324
+    },
+    "cost_rider_by_hour.csv": {
+      "size_bytes": 208
+    },
+    "questions.md": {
+      "size_bytes": 1811
+    },
+    "README.md": {
+      "size_bytes": 810
+    }
+  },
+  "findings": {
+    "raw_order_rows": 340249,
+    "exact_duplicate_order_rows": 1133,
+    "duplicate_order_id_count": 3702,
+    "unique_order_ids_raw": 336547,
+    "status_counts": {
+      "DELIVERED": 321328,
+      "REFUNDED": 10128,
+      "CANCELLED": 8793
+    },
+    "city_raw_counts": {
+      "Bengaluru": 80300,
+      "Mumbai": 72839,
+      "Gurugram": 42640,
+      "Hyderabad": 42111,
+      "Bombay": 15687,
+      "mumbai": 15577,
+      "bengaluru ": 11624,
+      "Bangalore": 11578,
+      "BLR": 11501,
+      "Gurgaon": 9228,
+      "gurugram": 9088,
+      "hyderabad ": 9041,
+      "Hyd": 9035
+    },
+    "non_canonical_city_rows": 102359,
+    "unmapped_city_values": [],
+    "source_system_counts": {
+      "app": 238025,
+      "legacy_pos": 102224
+    },
+    "timestamp_column": "created_at",
+    "timestamp_samples_by_source": {
+      "app": [
+        "2026-11-10 18:02:19",
+        "2026-09-22 07:25:16",
+        "2026-08-04 12:01:43"
+      ],
+      "legacy_pos": [
+        "2026-08-24T13:17:47Z",
+        "2026-11-18T16:38:54Z",
+        "2026-10-21T12:39:11Z"
+      ]
+    },
+    "timestamp_has_Z_or_offset": 102224,
+    "utc_source_rows": 102224,
+    "rows_missing_parsed_ts": 0,
+    "rows_night_class_changed_by_tz": 17710,
+    "rows_launch_class_changed_by_tz": 201,
+    "exact_duplicates_after_norm_on_all_cols": 3702,
+    "duplicate_order_id_after_norm": 3702,
+    "raw_test_rows": 917,
+    "unique_test_order_ids": 900,
+    "date_min_ist": "2026-08-03 06:00:31+05:30",
+    "date_max_ist": "2026-11-23 05:03:47+05:30",
+    "orders_columns": [
+      "order_id",
+      "customer_id",
+      "store_id",
+      "rider_id",
+      "city",
+      "created_at",
+      "source_system",
+      "status",
+      "gmv",
+      "discount",
+      "delivery_fee",
+      "promo_code",
+      "promised_minutes",
+      "delivered_minutes",
+      "is_test"
+    ],
+    "value_counts_promo_code": {
+      "nan": 280899,
+      "SAVE15": 53726,
+      "NIGHT15": 5624
+    },
+    "value_counts_is_test": {
+      "False": 339332,
+      "True": 917
+    },
+    "refund_rows_raw": 10128,
+    "refund_id_ends_with_R": 10128,
+    "refund_sample_ids": [
+      "O0306630-R",
+      "O0191471-R",
+      "O0161157-R",
+      "O0243036-R",
+      "O0020136-R"
+    ],
+    "refund_direct_match_count": 0,
+    "refund_stripped_R_match_count": 10005,
+    "orders_numeric_summary": {
+      "gmv": {
+        "min": -3166.67,
+        "max": 4088.4,
+        "mean": 538.1031223016083,
+        "negatives": 10128,
+        "zeros": 0
+      },
+      "discount": {
+        "min": 0.0,
+        "max": 75.0,
+        "mean": 11.347059917883666,
+        "negatives": 0,
+        "zeros": 280899
+      },
+      "delivery_fee": {
+        "min": 0.0,
+        "max": 25.0,
+        "mean": 14.239733254175619,
+        "negatives": 0,
+        "zeros": 26806
+      },
+      "promised_minutes": {
+        "min": 10.0,
+        "max": 15.0,
+        "mean": 10.476048423360538,
+        "negatives": 0,
+        "zeros": 0
+      },
+      "delivered_minutes": {
+        "min": 4.0,
+        "max": 27.0,
+        "mean": 9.436034208036649,
+        "negatives": 0,
+        "zeros": 0
+      }
+    },
+    "foreign_keys_and_dims": {
+      "customers_pk_unique": true,
+      "stores_pk_unique": true,
+      "riders_pk_unique": true,
+      "experiment_pk_unique": true,
+      "orders_missing_customer_fk": 917,
+      "orders_missing_store_fk": 0,
+      "orders_missing_rider_fk": 0,
+      "orders_null_rider_id": 0,
+      "customers_missing_experiment": 0,
+      "experiment_missing_customers": 0,
+      "experiment_group_counts": {
+        "free_delivery": 21098,
+        "control": 20902
+      },
+      "experiment_columns": [
+        "customer_id",
+        "experiment_group",
+        "assigned_at"
+      ],
+      "customers_columns": [
+        "customer_id",
+        "city",
+        "signup_date"
+      ],
+      "customers_city_counts": {
+        "Bengaluru": 14374,
+        "Mumbai": 12641,
+        "Gurugram": 7527,
+        "Hyderabad": 7458
+      },
+      "stores_night_enabled_counts": {
+        "('Bengaluru', False)": 3,
+        "('Bengaluru', True)": 4,
+        "('Gurugram', False)": 3,
+        "('Gurugram', True)": 4,
+        "('Hyderabad', False)": 3,
+        "('Hyderabad', True)": 4,
+        "('Mumbai', False)": 3,
+        "('Mumbai', True)": 4
+      },
+      "riders_columns": [
+        "rider_id",
+        "city"
+      ]
+    }
+  },
+  "profiles": {
+    "orders.csv": {
+      "rows": 340249,
+      "columns": 15,
+      "schema": {
+        "order_id": "object",
+        "customer_id": "object",
+        "store_id": "object",
+        "rider_id": "object",
+        "city": "object",
+        "created_at": "object",
+        "source_system": "object",
+        "status": "object",
+        "gmv": "float64",
+        "discount": "float64",
+        "delivery_fee": "float64",
+        "promo_code": "object",
+        "promised_minutes": "int64",
+        "delivered_minutes": "float64",
+        "is_test": "bool"
+      },
+      "missing_values": {
+        "order_id": 0,
+        "customer_id": 0,
+        "store_id": 0,
+        "rider_id": 0,
+        "city": 0,
+        "created_at": 0,
+        "source_system": 0,
+        "status": 0,
+        "gmv": 0,
+        "discount": 0,
+        "delivery_fee": 0,
+        "promo_code": 280899,
+        "promised_minutes": 0,
+        "delivered_minutes": 18921,
+        "is_test": 0
+      },
+      "exact_duplicate_rows": 1133
+    },
+    "customers.csv": {
+      "rows": 42000,
+      "columns": 3,
+      "schema": {
+        "customer_id": "object",
+        "city": "object",
+        "signup_date": "object"
+      },
+      "missing_values": {
+        "customer_id": 0,
+        "city": 0,
+        "signup_date": 0
+      },
+      "exact_duplicate_rows": 0
+    },
+    "stores.csv": {
+      "rows": 28,
+      "columns": 3,
+      "schema": {
+        "store_id": "object",
+        "city": "object",
+        "night_enabled": "bool"
+      },
+      "missing_values": {
+        "store_id": 0,
+        "city": 0,
+        "night_enabled": 0
+      },
+      "exact_duplicate_rows": 0
+    },
+    "riders.csv": {
+      "rows": 240,
+      "columns": 2,
+      "schema": {
+        "rider_id": "object",
+        "city": "object"
+      },
+      "missing_values": {
+        "rider_id": 0,
+        "city": 0
+      },
+      "exact_duplicate_rows": 0
+    },
+    "experiment_assignment.csv": {
+      "rows": 42000,
+      "columns": 3,
+      "schema": {
+        "customer_id": "object",
+        "experiment_group": "object",
+        "assigned_at": "object"
+      },
+      "missing_values": {
+        "customer_id": 0,
+        "experiment_group": 0,
+        "assigned_at": 0
+      },
+      "exact_duplicate_rows": 0
+    },
+    "cost_rider_by_hour.csv": {
+      "rows": 24,
+      "columns": 2,
+      "schema": {
+        "hour": "int64",
+        "rider_cost_per_order": "float64"
+      },
+      "missing_values": {
+        "hour": 0,
+        "rider_cost_per_order": 0
+      },
+      "exact_duplicate_rows": 0
+    },
+    "cost_sheet.json": {
+      "gross_margin_on_goods": 0.22,
+      "packaging_cost_per_order": 7.0,
+      "night_store_cost_per_store_per_night_inr": 2300.0,
+      "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+    }
+  }
+}
