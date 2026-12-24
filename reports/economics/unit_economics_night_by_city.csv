@@ -1,0 +1,5 @@
+city,orders,store_nights,zero_order_store_nights,gross_gmv,refund_gmv,net_gmv,aov_gmv,net_rev_per_order,rider_cost_per_order,packaging_cost_per_order,night_store_cost_per_order,total_night_store_cost,total_cm,cm_per_order,cm_per_order_refund_margin_adj,on_time_pct,refund_rate_pct
+Hyderabad,5061,224,0.0,2420228.8,58201.1,2362027.7,478.21,114.65,58.0,7.0,101.8,515200.0,-263896.17,-52.14,-54.67,80.08,2.4
+Gurugram,5239,224,0.0,2469618.56,67463.41,2402155.15,471.39,112.68,58.0,7.0,98.34,515200.0,-265379.95,-50.65,-53.49,79.92,2.73
+Mumbai,8973,224,0.0,4243680.65,119528.61,4124152.04,472.94,113.01,58.0,7.0,57.42,515200.0,-84421.58,-9.41,-12.34,80.73,2.82
+Bengaluru,10070,224,0.0,4806626.25,133805.16,4672821.09,477.32,114.39,58.0,7.0,51.16,515200.0,-17815.72,-1.77,-4.69,80.26,2.78
