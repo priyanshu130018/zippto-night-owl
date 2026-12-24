@@ -1,0 +1,28 @@
+# Raw data (excluded from Git pending data-sharing confirmation)
+data/raw/
+data/cleaned/
+data/warehouse/
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environment & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
