@@ -45,7 +45,14 @@ def _store_cost_where(cities: list[str], week_range: tuple[int, int]) -> tuple[s
     return " AND ".join(clauses), params
 
 
-def get_filter_options() -> dict:
+def is_database_available() -> bool:
+    """Return True only if the DuckDB warehouse file exists on disk."""
+    return DB_PATH.is_file()
+
+
+def get_filter_options() -> dict | None:
+    if not is_database_available():
+        return None
     con = duckdb.connect(str(DB_PATH), read_only=True)
     try:
         cities = con.execute("SELECT DISTINCT city FROM dim_stores ORDER BY city").df()["city"].tolist()
@@ -310,9 +317,69 @@ def query_filtered_kpis(
     }
 
 
-def load_json_report(rel_path: str) -> dict | list:
-    return json.loads((REPORTS_DIR / rel_path).read_text(encoding="utf-8"))
+def load_json_report(rel_path: str) -> dict | list | None:
+    path = REPORTS_DIR / rel_path
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
-def load_csv_report(rel_path: str) -> pd.DataFrame:
-    return pd.read_csv(REPORTS_DIR / rel_path)
+def load_csv_report(rel_path: str) -> pd.DataFrame | None:
+    path = REPORTS_DIR / rel_path
+    if not path.is_file():
+        return None
+    try:
+        return pd.read_csv(path)
+    except (OSError, pd.errors.EmptyDataError, pd.errors.ParserError):
+        return None
+
+
+def build_report_backed_overview() -> dict | None:
+    """Build exact post-launch Executive Overview KPIs strictly from verified CSV/JSON reports.
+
+    Returns None when the required economics report CSV is missing so callers can render an
+    honest empty/missing-artifact state without fabricating numbers.
+    """
+    daypart = load_csv_report("economics/unit_economics_by_daypart.csv")
+    if daypart is None or daypart.empty:
+        return None
+
+    total_orders = int(daypart["orders"].sum())
+    if total_orders <= 0:
+        return None
+
+    night_df = daypart[daypart["daypart"].str.startswith("Night")]
+    night_orders = int(night_df["orders"].sum()) if not night_df.empty else 0
+    gross_gmv = float(daypart["gross_gmv"].sum())
+    refund_gmv = float(daypart["refund_gmv"].sum())
+    net_gmv = float(daypart["net_gmv"].sum())
+    total_cm = float(daypart["total_cm"].sum())
+    store_cost_total = float(daypart["total_night_store_cost"].sum())
+    weighted_on_time = float((daypart["on_time_pct"] * daypart["orders"]).sum() / total_orders)
+
+    return {
+        "orders": total_orders,
+        "kpis": {
+            "orders": total_orders,
+            "night_orders": night_orders,
+            "night_share_pct": 100.0 * night_orders / total_orders,
+            "gross_gmv": gross_gmv,
+            "refund_gmv": refund_gmv,
+            "net_gmv": net_gmv,
+            "refund_rate_pct": 100.0 * refund_gmv / gross_gmv if gross_gmv else 0.0,
+            "total_cm": total_cm,
+            "cm_per_order": total_cm / total_orders,
+            "on_time_pct": weighted_on_time,
+            "aov_gmv": gross_gmv / total_orders,
+            "store_cost_total": store_cost_total,
+            "store_cost_note": "Verified post-launch report totals (all cities, W9–W16, including zero-order nights)",
+        },
+        "daypart": daypart,
+        "night_by_city": load_csv_report("economics/unit_economics_night_by_city.csv"),
+        "night_by_week": load_csv_report("economics/unit_economics_night_by_week.csv"),
+        "by_hour_band": load_csv_report("economics/unit_economics_by_hour_band.csv"),
+        "recon": load_csv_report("economics/store_night_reconciliation.csv"),
+    }

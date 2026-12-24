@@ -350,6 +350,18 @@ def _try_llm_sql(question: str) -> tuple[str | None, str | None]:
 
 def answer_question(question: str) -> dict:
     """Translate a natural language question to validated read-only DuckDB SQL and execute it."""
+    if not DB_PATH.is_file():
+        return {
+            "supported": False,
+            "engine": "unavailable",
+            "sql": None,
+            "explanation": (
+                "Live SQL execution is disabled in report-backed fallback mode because "
+                "`data/warehouse/zippto_night_owl.duckdb` is not available."
+            ),
+            "data": None,
+        }
+
     if not question or not question.strip():
         return {"supported": False, "engine": "none", "sql": None, "explanation": "Please enter a question.", "data": None}
 

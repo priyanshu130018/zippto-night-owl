@@ -1,4 +1,11 @@
-"""Phase 7: Zippto Night Owl Analytics — Interactive Streamlit Executive Dashboard (M5)."""
+"""Phase 7: Zippto Night Owl Analytics — Interactive Streamlit Executive Dashboard (M5).
+
+Supports two runtime modes:
+- Live DuckDB Mode: full interactive filtering, store-night drill-downs, and read-only SQL chat
+  when ``data/warehouse/zippto_night_owl.duckdb`` exists locally.
+- Report-Backed Fallback Mode: displays verified outputs from ``reports/`` when the DuckDB
+  warehouse is absent (e.g. Streamlit Community Cloud where restricted data is excluded from Git).
+"""
 
 from __future__ import annotations
 
@@ -9,7 +16,9 @@ import streamlit as st
 
 from src.chatbot import answer_question
 from src.dashboard_data import (
+    build_report_backed_overview,
     get_filter_options,
+    is_database_available,
     load_csv_report,
     load_json_report,
     query_filtered_kpis,
@@ -141,7 +150,6 @@ def style_fig(fig: go.Figure, height: int = 340, margin_l: int = 18, margin_r: i
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color="#1E293B", size=12),
-        # Left-aligned legend avoids overlap with Plotly's top-right modebar
         legend=dict(orientation="h", yanchor="bottom", y=1.04, xanchor="left", x=0),
         xaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1"),
         yaxis=dict(gridcolor="#E2E8F0", zerolinecolor="#CBD5E1"),
@@ -153,14 +161,67 @@ def fmt_pval(p: float) -> str:
     return f"{p:.2e}" if p < 0.001 else f"{p:.4f}"
 
 
+def _show_empty_state() -> None:
+    st.warning(
+        "No orders match the current filter selection. Try expanding the city, hour band, "
+        "week range, or experiment group filters."
+    )
+
+
+def _show_missing_report(name: str) -> None:
+    st.info(
+        f"Verified report artifact `{name}` is not available in this environment. "
+        "No placeholder or fabricated figures are displayed."
+    )
+
+
+def _render_city_bar_chart(df: pd.DataFrame, x_col: str, y_col: str = "city") -> go.Figure:
+    bc = df.sort_values(x_col, ascending=True)
+    vals = bc[x_col].tolist()
+    colors = [CORAL if v < 0 else TEAL for v in vals]
+    min_v, max_v = min(vals), max(vals)
+    span = max(abs(max_v - min_v), abs(max_v), abs(min_v), 20.0)
+    x_lo = min(0.0, min_v) - (0.34 * span if min_v < 0 else 0.05 * span)
+    x_hi = max(0.0, max_v) + (0.30 * span if max_v > 0 else 0.08 * span)
+    fig = go.Figure(
+        go.Bar(
+            x=vals,
+            y=bc[y_col],
+            orientation="h",
+            marker_color=colors,
+            text=[f"₹{v:,.2f}" for v in vals],
+            textposition="outside",
+            cliponaxis=False,
+        )
+    )
+    fig.update_layout(
+        xaxis=dict(title="CM per Order (INR)", range=[x_lo, x_hi], gridcolor="#E2E8F0", zerolinecolor="#94A3B8"),
+        yaxis=dict(title=""),
+    )
+    return style_fig(fig, 330, margin_l=12, margin_r=28)
+
+
 # ---------------------------------------------------------------------------
-# Sidebar Navigation & Filters
+# Runtime Availability Check (No DuckDB calls before this check!)
 # ---------------------------------------------------------------------------
-opts = get_filter_options()
+DB_AVAILABLE = is_database_available()
+opts = get_filter_options() if DB_AVAILABLE else None
+if opts is None:
+    DB_AVAILABLE = False
+
+sel_cities: list[str] = []
+sel_bands: list[str] = []
+sel_exp: list[str] = []
+sel_weeks: tuple[int, int] = (9, 16)
 
 with st.sidebar:
     st.markdown("### 🦉 **Zippto Night Owl**")
     st.caption("Late-Night Delivery Analytics · W1–W16 IST")
+    if DB_AVAILABLE:
+        st.markdown('<span class="badge badge-pass">Live DuckDB Mode</span>', unsafe_allow_html=True)
+    else:
+        st.markdown('<span class="badge badge-warn">Report-Backed Mode</span>', unsafe_allow_html=True)
+
     page = st.radio(
         "Navigate",
         [
@@ -177,29 +238,40 @@ with st.sidebar:
     )
     st.divider()
     st.markdown("**Global Filters (Post-Launch)**")
-    sel_cities = st.multiselect("City", opts["cities"], default=opts["cities"])
-    sel_weeks = st.slider(
-        "Week Range",
-        min_value=opts["week_min"],
-        max_value=opts["week_max"],
-        value=(opts["week_min"], opts["week_max"]),
-    )
-    sel_exp = st.multiselect("Experiment Group", opts["exp_groups"], default=opts["exp_groups"])
-    with st.expander("Hour Band (IST)", expanded=False):
-        sel_bands = st.multiselect(
-            "Select Hour Bands",
-            opts["hour_bands"],
-            default=opts["hour_bands"],
-            label_visibility="collapsed",
+    if DB_AVAILABLE and opts is not None:
+        sel_cities = st.multiselect("City", opts["cities"], default=opts["cities"])
+        sel_weeks = st.slider(
+            "Week Range",
+            min_value=opts["week_min"],
+            max_value=opts["week_max"],
+            value=(opts["week_min"], opts["week_max"]),
         )
-    st.caption(
-        f"Active bands: **{len(sel_bands)}/{len(opts['hour_bands'])}** · "
-        "Night = 00–04 IST · Launch = 28 Sep 2026"
+        sel_exp = st.multiselect("Experiment Group", opts["exp_groups"], default=opts["exp_groups"])
+        with st.expander("Hour Band (IST)", expanded=False):
+            sel_bands = st.multiselect(
+                "Select Hour Bands",
+                opts["hour_bands"],
+                default=opts["hour_bands"],
+                label_visibility="collapsed",
+            )
+        st.caption(
+            f"Active bands: **{len(sel_bands)}/{len(opts['hour_bands'])}** · "
+            "Night = 00–04 IST · Launch = 28 Sep 2026"
+        )
+    else:
+        st.info(
+            "Live filters are disabled because `data/warehouse/zippto_night_owl.duckdb` is not "
+            "bundled in this deployment. Verified `reports/` outputs are shown below."
+        )
+        st.caption("Night = 00–04 IST · Launch = 28 Sep 2026")
+
+if not DB_AVAILABLE:
+    st.info(
+        "**Report-Backed Fallback Mode:** The DuckDB warehouse (`data/warehouse/zippto_night_owl.duckdb`) "
+        "is excluded from Git to respect dataset redistribution restrictions. All metrics shown come strictly "
+        "from verified artifacts in `reports/`. Live filtering, store-night drill-downs, and SQL execution in "
+        "**Ask the Data** are disabled."
     )
-
-
-def _show_empty_state() -> None:
-    st.warning("No orders match the current filter selection. Try expanding the city, hour band, week range, or experiment group filters.")
 
 
 # ---------------------------------------------------------------------------
@@ -207,19 +279,30 @@ def _show_empty_state() -> None:
 # ---------------------------------------------------------------------------
 if page == "Executive Overview":
     st.markdown("## Executive Overview")
-    st.caption("Validated DuckDB metrics · Cleaned delivered orders since launch (28 Sep – 22 Nov 2026 IST)")
+    subtitle_mode = "Validated DuckDB metrics" if DB_AVAILABLE else "Verified precomputed report outputs"
+    st.caption(f"{subtitle_mode} · Cleaned delivered orders since launch (28 Sep – 22 Nov 2026 IST)")
 
-    if not sel_cities or not sel_bands or not sel_exp:
-        _show_empty_state()
-        st.stop()
+    if DB_AVAILABLE:
+        if not sel_cities or not sel_bands or not sel_exp:
+            _show_empty_state()
+            st.stop()
+        res = query_filtered_kpis(sel_cities, sel_bands, sel_weeks, sel_exp)
+        if res["orders"] == 0:
+            _show_empty_state()
+            st.stop()
+        k = res["kpis"]
+    else:
+        fallback = build_report_backed_overview()
+        if fallback is None:
+            _show_missing_report("reports/economics/unit_economics_by_daypart.csv")
+            st.stop()
+        res = fallback
+        k = fallback["kpis"]
 
-    res = query_filtered_kpis(sel_cities, sel_bands, sel_weeks, sel_exp)
-    if res["orders"] == 0:
-        _show_empty_state()
-        st.stop()
-
-    k = res["kpis"]
     exp_sum = load_json_report("experiment/experiment_summary.json")
+    econ_sum = load_json_report("economics/economics_summary.json")
+    audit_sum = load_json_report("cleaning/cleaning_audit.json")
+    qs_list = load_json_report("questions/answers_table.json")
     cm_tone = "pos" if k["cm_per_order"] >= 0 else "neg"
 
     render_kpi_grid(
@@ -232,70 +315,97 @@ if page == "Executive Overview":
         ]
     )
 
-    st.markdown(
-        '<div class="callout callout-risk"><strong>CFO Verdict (Headline):</strong> '
-        "Night Owl is <strong>variable-margin positive (+₹48.71/order)</strong>, but fixed night store costs "
-        "(₹2,300/store-night across 896 store-nights = ₹20.61L) pull net contribution margin to "
-        "<strong>−₹21.52/order (−₹6.32L total)</strong>. <strong>Bengaluru (−₹1.77/order)</strong> is near breakeven (~45 vs 47 orders/store-night), "
-        "while <strong>Hyderabad (−₹52.14)</strong> and <strong>Gurugram (−₹50.65)</strong> drive 84% of losses. "
-        "<strong>Do NOT roll out blanket free delivery</strong>: its +14.85% order lift decays to <strong>0.0% by Week 16</strong> while destroying <strong>₹12.48/user</strong> in variable margin.</div>",
-        unsafe_allow_html=True,
-    )
+    if isinstance(econ_sum, dict) and isinstance(exp_sum, dict):
+        night_dp = next((d for d in econ_sum.get("daypart", []) if str(d.get("daypart", "")).startswith("Night")), None)
+        city_list = econ_sum.get("night_by_city", [])
+        if night_dp and city_list:
+            city_map = {c["city"]: c for c in city_list}
+            o_ord = exp_sum["outcomes_itt"]["night_orders_per_user"]
+            o_cm = exp_sum["outcomes_itt"]["night_cm_var_per_user"]
+            st.markdown(
+                f'<div class="callout callout-risk"><strong>CFO Verdict (Headline):</strong> '
+                f"Night Owl is <strong>variable-margin positive (+₹{night_dp['cm_before_store_per_order']:.2f}/order)</strong>, "
+                f"but fixed night store costs (₹{night_dp['total_night_store_cost']/1e5:.2f}L across night-enabled stores) pull net contribution margin to "
+                f"<strong>₹{night_dp['cm_per_order']:.2f}/order (₹{night_dp['total_cm']/1e5:.2f}L total)</strong>. "
+                f"<strong>Bengaluru (₹{city_map['Bengaluru']['cm_per_order']:.2f}/order)</strong> is near breakeven, while "
+                f"<strong>Hyderabad (₹{city_map['Hyderabad']['cm_per_order']:.2f})</strong> and <strong>Gurugram (₹{city_map['Gurugram']['cm_per_order']:.2f})</strong> "
+                f"drive the largest losses. <strong>Do NOT roll out blanket free delivery</strong>: its {o_ord['pct_lift']:+.2f}% overall order lift "
+                f"decays by Week 16 while cutting variable margin by <strong>₹{o_cm['diff']:.2f}/user</strong>.</div>",
+                unsafe_allow_html=True,
+            )
 
     col_l, col_r = st.columns([1.25, 1.0])
     with col_l:
-        st.markdown('<div class="section-title">Weekly Order Volume by Daypart</div>', unsafe_allow_html=True)
-        bw = res["by_week"]
-        fig_wk = px.bar(
-            bw,
-            x="week_num",
-            y="orders",
-            color="daypart",
-            barmode="stack",
-            color_discrete_map={"Night (00-04)": INDIGO, "Day (04-24)": TEAL},
-            labels={"week_num": "Week", "orders": "Delivered Orders", "daypart": "Daypart"},
-        )
-        fig_wk.update_xaxes(tickprefix="W", dtick=1)
-        st.plotly_chart(style_fig(fig_wk, 330), use_container_width=True)
+        if DB_AVAILABLE:
+            st.markdown('<div class="section-title">Weekly Order Volume by Daypart</div>', unsafe_allow_html=True)
+            bw = res["by_week"]
+            fig_wk = px.bar(
+                bw,
+                x="week_num",
+                y="orders",
+                color="daypart",
+                barmode="stack",
+                color_discrete_map={"Night (00-04)": INDIGO, "Day (04-24)": TEAL},
+                labels={"week_num": "Week", "orders": "Delivered Orders", "daypart": "Daypart"},
+            )
+            fig_wk.update_xaxes(tickprefix="W", dtick=1)
+            st.plotly_chart(style_fig(fig_wk, 330), use_container_width=True)
+        else:
+            st.markdown('<div class="section-title">Weekly Night Orders (Report-Backed)</div>', unsafe_allow_html=True)
+            nbw = res.get("night_by_week")
+            if nbw is not None and not nbw.empty:
+                fig_wk = px.bar(
+                    nbw,
+                    x="week_num",
+                    y="orders",
+                    color_discrete_sequence=[INDIGO],
+                    labels={"week_num": "Week", "orders": "Night Delivered Orders"},
+                )
+                fig_wk.update_xaxes(tickprefix="W", dtick=1)
+                st.plotly_chart(style_fig(fig_wk, 330), use_container_width=True)
+            else:
+                _show_missing_report("reports/economics/unit_economics_night_by_week.csv")
 
     with col_r:
-        st.markdown('<div class="section-title">Filtered City CM / Order (₹)</div>', unsafe_allow_html=True)
-        bc = res["by_city"].sort_values("cm_per_order", ascending=True)
-        vals = bc["cm_per_order"].tolist()
-        colors = [CORAL if v < 0 else TEAL for v in vals]
-        min_v, max_v = min(vals), max(vals)
-        span = max(abs(max_v - min_v), abs(max_v), abs(min_v), 20.0)
-        x_lo = min(0.0, min_v) - (0.34 * span if min_v < 0 else 0.05 * span)
-        x_hi = max(0.0, max_v) + (0.30 * span if max_v > 0 else 0.08 * span)
-
-        fig_city = go.Figure(
-            go.Bar(
-                x=vals,
-                y=bc["city"],
-                orientation="h",
-                marker_color=colors,
-                text=[f"₹{v:,.2f}" for v in vals],
-                textposition="outside",
-                cliponaxis=False,
-            )
-        )
-        fig_city.update_layout(
-            xaxis=dict(title="CM per Order (INR)", range=[x_lo, x_hi], gridcolor="#E2E8F0", zerolinecolor="#94A3B8"),
-            yaxis=dict(title=""),
-        )
-        st.plotly_chart(style_fig(fig_city, 330, margin_l=12, margin_r=28), use_container_width=True)
+        if DB_AVAILABLE:
+            st.markdown('<div class="section-title">Filtered City CM / Order (₹)</div>', unsafe_allow_html=True)
+            st.plotly_chart(_render_city_bar_chart(res["by_city"], "cm_per_order"), use_container_width=True)
+        else:
+            st.markdown('<div class="section-title">Night City CM / Order (₹, Report-Backed)</div>', unsafe_allow_html=True)
+            nbc = res.get("night_by_city")
+            if nbc is not None and not nbc.empty:
+                st.plotly_chart(_render_city_bar_chart(nbc, "cm_per_order"), use_container_width=True)
+            else:
+                _show_missing_report("reports/economics/unit_economics_night_by_city.csv")
 
     st.caption(f"Store-night cost basis: {k['store_cost_note']}")
 
-    lift = exp_sum["outcomes_itt"]["night_orders_per_user"]["pct_lift"]
-    render_kpi_grid(
-        [
-            kpi_card("Night Repeat Rate (Q8)", "85.72%", "7,687 of 8,968 night buyers placed ≥2 orders", "pos"),
-            kpi_card("Free-Delivery Lift (Q12)", f"+{lift:.2f}%", "W9: +36.6% → W16: −0.03% (novelty decay)", "neg"),
-            kpi_card("Cleaning Impact (M1)", "−23,268 rows", "3,702 dupes · 900 test · 8,661 canc · 10,005 refunds linked"),
-        ],
-        grid_cls="kpi-grid-3",
-    )
+    bottom_cards: list[str] = []
+    if isinstance(qs_list, list):
+        q8 = next((q for q in qs_list if q.get("question_number") == 8), None)
+        if q8:
+            ans_parts = str(q8["exact_answer"]).split(" ", 1)
+            bottom_cards.append(kpi_card("Night Repeat Rate (Q8)", ans_parts[0], ans_parts[1] if len(ans_parts) > 1 else "", "pos"))
+    if isinstance(exp_sum, dict):
+        lift = exp_sum["outcomes_itt"]["night_orders_per_user"]["pct_lift"]
+        wk_nov_list = exp_sum.get("weekly_novelty", [])
+        if wk_nov_list:
+            sub_txt = f"W{wk_nov_list[0]['week_num']}: {wk_nov_list[0]['pct_lift']:+.1f}% → W{wk_nov_list[-1]['week_num']}: {wk_nov_list[-1]['pct_lift']:+.2f}%"
+        else:
+            sub_txt = "Intention-to-treat lift"
+        bottom_cards.append(kpi_card("Free-Delivery Lift (Q12)", f"{lift:+.2f}%", sub_txt, "neg"))
+    if isinstance(audit_sum, dict) and "summary" in audit_sum:
+        s = audit_sum["summary"]
+        removed = int(s["raw_rows"]) - int(s["delivered_orders"])
+        bottom_cards.append(
+            kpi_card(
+                "Cleaning Impact (M1)",
+                f"−{removed:,} rows",
+                f"{s['total_duplicates_removed']:,} dupes · {s['unique_test_rows_removed']:,} test · {s['cancelled_orders']:,} canc · {s['valid_linked_refunds']:,} refunds linked",
+            )
+        )
+    if bottom_cards:
+        render_kpi_grid(bottom_cards, grid_cls="kpi-grid-3")
 
 
 # ---------------------------------------------------------------------------
@@ -305,19 +415,27 @@ elif page == "Unit Economics":
     st.markdown("## Unit Economics & Cost Reconciliation")
     st.caption("Post-launch contribution margin breakdown · Formula: 22% × (GMV − discount) + delivery fee − rider − ₹7 packaging − store cost")
 
-    if not sel_cities or not sel_bands or not sel_exp:
-        _show_empty_state()
-        st.stop()
-
-    res = query_filtered_kpis(sel_cities, sel_bands, sel_weeks, sel_exp)
-    if res["orders"] == 0:
-        _show_empty_state()
-        st.stop()
-
     econ_daypart = load_csv_report("economics/unit_economics_by_daypart.csv")
     econ_city = load_csv_report("economics/unit_economics_night_by_city.csv")
-    recon = load_csv_report("economics/store_night_reconciliation.csv").iloc[0]
+    recon_df = load_csv_report("economics/store_night_reconciliation.csv")
+    econ_hb = load_csv_report("economics/unit_economics_by_hour_band.csv")
+    econ_wk = load_csv_report("economics/unit_economics_night_by_week.csv")
 
+    if econ_daypart is None or econ_city is None or recon_df is None or recon_df.empty:
+        _show_missing_report("reports/economics/*.csv")
+        st.stop()
+
+    res = None
+    if DB_AVAILABLE:
+        if not sel_cities or not sel_bands or not sel_exp:
+            _show_empty_state()
+            st.stop()
+        res = query_filtered_kpis(sel_cities, sel_bands, sel_weeks, sel_exp)
+        if res["orders"] == 0:
+            _show_empty_state()
+            st.stop()
+
+    recon = recon_df.iloc[0]
     show_ref_adj = st.toggle("Show refund-margin-adjusted sensitivity (subtracts 22% margin lost on refunded GMV)", value=False)
 
     col1, col2 = st.columns(2)
@@ -354,57 +472,81 @@ elif page == "Unit Economics":
         st.plotly_chart(style_fig(fig_wf, 360), use_container_width=True)
 
     with col2:
-        st.markdown('<div class="section-title">Night CM / Order by City × Week (Filtered)</div>', unsafe_allow_html=True)
-        cw = res["city_week_night"]
-        if not cw.empty:
-            piv = cw.pivot(index="city", columns="week_num", values="cm_per_night_order")
-            fig_hm = px.imshow(
-                piv,
-                color_continuous_scale="RdYlGn",
-                color_continuous_midpoint=0,
-                text_auto=".0f",
-                aspect="auto",
-                labels=dict(x="Week", y="City", color="CM/Ord (₹)"),
-            )
-            fig_hm.update_xaxes(tickprefix="W")
-            st.plotly_chart(style_fig(fig_hm, 360), use_container_width=True)
+        if DB_AVAILABLE and res is not None:
+            st.markdown('<div class="section-title">Night CM / Order by City × Week (Filtered)</div>', unsafe_allow_html=True)
+            cw = res["city_week_night"]
+            if not cw.empty:
+                piv = cw.pivot(index="city", columns="week_num", values="cm_per_night_order")
+                fig_hm = px.imshow(
+                    piv,
+                    color_continuous_scale="RdYlGn",
+                    color_continuous_midpoint=0,
+                    text_auto=".0f",
+                    aspect="auto",
+                    labels=dict(x="Week", y="City", color="CM/Ord (₹)"),
+                )
+                fig_hm.update_xaxes(tickprefix="W")
+                st.plotly_chart(style_fig(fig_hm, 360), use_container_width=True)
+            else:
+                st.info("Select `Night (00-04)` in the Hour Band filter to view the Night City × Week heatmap.")
         else:
-            st.info("Select `Night (00-04)` in the Hour Band filter to view the Night City × Week heatmap.")
+            st.markdown('<div class="section-title">Weekly Night CM / Order (Report-Backed)</div>', unsafe_allow_html=True)
+            if econ_wk is not None and not econ_wk.empty:
+                fig_nw = go.Figure(
+                    go.Bar(
+                        x=[f"W{int(w)}" for w in econ_wk["week_num"]],
+                        y=econ_wk["cm_per_order"],
+                        marker_color=[CORAL if v < 0 else TEAL for v in econ_wk["cm_per_order"]],
+                        text=[f"₹{v:.2f}" for v in econ_wk["cm_per_order"]],
+                        textposition="outside",
+                    )
+                )
+                fig_nw.update_yaxes(range=[min(econ_wk["cm_per_order"].min() - 8, -32), 4])
+                st.plotly_chart(style_fig(fig_nw, 360), use_container_width=True)
+            else:
+                _show_missing_report("reports/economics/unit_economics_night_by_week.csv")
 
     col3, col4 = st.columns([1.25, 1])
     with col3:
-        st.markdown('<div class="section-title">Unit Economics by Hour Band (Filtered)</div>', unsafe_allow_html=True)
-        bh = res["by_hour_band"]
-        fig_hb = go.Figure()
-        fig_hb.add_trace(go.Bar(x=bh["hour_band"], y=bh["cm_per_order"], name="CM / Order (₹)", marker_color=[CORAL if v < 0 else TEAL for v in bh["cm_per_order"]]))
-        fig_hb.add_trace(go.Scatter(x=bh["hour_band"], y=bh["aov_gmv"], name="AOV (₹)", yaxis="y2", mode="lines+markers", line=dict(color=INDIGO, width=2.5)))
-        fig_hb.update_layout(
-            yaxis=dict(title="CM / Order (₹)", gridcolor="#E2E8F0"),
-            yaxis2=dict(title="AOV (₹)", overlaying="y", side="right", showgrid=False),
-        )
-        st.plotly_chart(style_fig(fig_hb, 330), use_container_width=True)
+        st.markdown('<div class="section-title">Unit Economics by Hour Band</div>', unsafe_allow_html=True)
+        bh = res["by_hour_band"] if (DB_AVAILABLE and res is not None) else econ_hb
+        if bh is not None and not bh.empty:
+            fig_hb = go.Figure()
+            fig_hb.add_trace(go.Bar(x=bh["hour_band"], y=bh["cm_per_order"], name="CM / Order (₹)", marker_color=[CORAL if v < 0 else TEAL for v in bh["cm_per_order"]]))
+            fig_hb.add_trace(go.Scatter(x=bh["hour_band"], y=bh["aov_gmv"], name="AOV (₹)", yaxis="y2", mode="lines+markers", line=dict(color=INDIGO, width=2.5)))
+            fig_hb.update_layout(
+                yaxis=dict(title="CM / Order (₹)", gridcolor="#E2E8F0"),
+                yaxis2=dict(title="AOV (₹)", overlaying="y", side="right", showgrid=False),
+            )
+            st.plotly_chart(style_fig(fig_hb, 330), use_container_width=True)
+        else:
+            _show_missing_report("reports/economics/unit_economics_by_hour_band.csv")
 
     with col4:
         st.markdown('<div class="section-title">Fixed Store-Night Reconciliation (All Post-Launch)</div>', unsafe_allow_html=True)
+        rec_diff = float(recon["allocated_active_store_cost"]) + float(recon["unallocated_zero_order_store_cost"]) - float(recon["total_fixed_night_store_cost"])
         st.markdown(
             f"""
             <div class="callout">
-            <strong>Calendar Coverage:</strong> 16 night-enabled stores × 56 nights = <strong>{int(recon['total_store_nights']):,} store-nights</strong><br>
+            <strong>Calendar Coverage:</strong> <strong>{int(recon['total_store_nights']):,} store-nights</strong> (night-enabled stores × post-launch nights)<br>
             <strong>Active Store-Nights (&gt;0 orders):</strong> {int(recon['active_store_nights']):,} → ₹{recon['allocated_active_store_cost']:,.2f}<br>
             <strong>Zero-Order Store-Nights (=0 orders):</strong> {int(recon['zero_order_store_nights']):,} → ₹{recon['unallocated_zero_order_store_cost']:,.2f}<br>
-            <strong>Total Fixed Night Store Cost:</strong> ₹{recon['total_fixed_night_store_cost']:,.2f} (Reconciliation Diff: ₹0.00)
+            <strong>Total Fixed Night Store Cost:</strong> ₹{recon['total_fixed_night_store_cost']:,.2f} (Reconciliation Diff: ₹{rec_diff:.2f})
             </div>
             """,
             unsafe_allow_html=True,
         )
+        n_dp = econ_daypart[econ_daypart["daypart"].str.startswith("Night")].iloc[0]
+        var_cm_ord = float(n_dp["cm_before_store_per_order"])
+        fixed_per_store_night = float(recon["total_fixed_night_store_cost"]) / float(recon["total_store_nights"])
+        breakeven_orders = fixed_per_store_night / var_cm_ord if var_cm_ord > 0 else float("inf")
         st.markdown(
-            '<div class="callout"><strong>Breakeven Benchmark:</strong> '
-            'At <strong>+₹48.71</strong> variable CM/order and <strong>₹2,300/store-night</strong> fixed cost, '
-            'each night-enabled store needs <strong>47.2 orders/night</strong> to break even.</div>',
+            f'<div class="callout"><strong>Breakeven Benchmark:</strong> '
+            f"At <strong>+₹{var_cm_ord:.2f}</strong> variable CM/order and <strong>₹{fixed_per_store_night:,.0f}/store-night</strong> fixed cost, "
+            f"each night-enabled store needs <strong>{breakeven_orders:.1f} orders/night</strong> to break even.</div>",
             unsafe_allow_html=True,
         )
 
-    # Full-width city table (no clipping!)
     st.markdown('<div class="section-title">Night Unit Economics by City (All Post-Launch)</div>', unsafe_allow_html=True)
     city_disp = econ_city[[
         "city", "orders", "store_nights", "aov_gmv", "net_rev_per_order",
@@ -430,28 +572,36 @@ elif page == "Unit Economics":
         },
     )
 
-    st.markdown('<div class="section-title">Night Store Utilization Drill-Down (Filtered City & Week)</div>', unsafe_allow_html=True)
-    sd = res["store_drill"].copy()
-    sd["breakeven_gap"] = (sd["avg_orders_per_night"] - 47.2).round(2)
-    sd["gross_gmv"] = sd["gross_gmv"].round(2)
-    sd["net_gmv"] = sd["net_gmv"].round(2)
-    st.dataframe(
-        sd,
-        use_container_width=True,
-        hide_index=True,
-        column_config={
-            "store_id": "Store",
-            "city": "City",
-            "store_nights": st.column_config.NumberColumn("Nights", format="%d"),
-            "night_orders": st.column_config.NumberColumn("Orders", format="%d"),
-            "avg_orders_per_night": st.column_config.NumberColumn("Avg/Night", format="%.2f"),
-            "breakeven_gap": st.column_config.NumberColumn("vs 47.2 BE", format="%+.2f"),
-            "zero_order_nights": st.column_config.NumberColumn("Zero Nights", format="%d"),
-            "fixed_cost": st.column_config.NumberColumn("Fixed Cost", format="₹%,.0f"),
-            "gross_gmv": st.column_config.NumberColumn("Gross GMV", format="₹%,.2f"),
-            "net_gmv": st.column_config.NumberColumn("Net GMV", format="₹%,.2f"),
-        },
-    )
+    if DB_AVAILABLE and res is not None:
+        st.markdown('<div class="section-title">Night Store Utilization Drill-Down (Filtered City & Week)</div>', unsafe_allow_html=True)
+        sd = res["store_drill"].copy()
+        n_dp = econ_daypart[econ_daypart["daypart"].str.startswith("Night")].iloc[0]
+        be_val = (float(recon["total_fixed_night_store_cost"]) / float(recon["total_store_nights"])) / float(n_dp["cm_before_store_per_order"])
+        sd["breakeven_gap"] = (sd["avg_orders_per_night"] - be_val).round(2)
+        sd["gross_gmv"] = sd["gross_gmv"].round(2)
+        sd["net_gmv"] = sd["net_gmv"].round(2)
+        st.dataframe(
+            sd,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "store_id": "Store",
+                "city": "City",
+                "store_nights": st.column_config.NumberColumn("Nights", format="%d"),
+                "night_orders": st.column_config.NumberColumn("Orders", format="%d"),
+                "avg_orders_per_night": st.column_config.NumberColumn("Avg/Night", format="%.2f"),
+                "breakeven_gap": st.column_config.NumberColumn(f"vs {be_val:.1f} BE", format="%+.2f"),
+                "zero_order_nights": st.column_config.NumberColumn("Zero Nights", format="%d"),
+                "fixed_cost": st.column_config.NumberColumn("Fixed Cost", format="₹%,.0f"),
+                "gross_gmv": st.column_config.NumberColumn("Gross GMV", format="₹%,.2f"),
+                "net_gmv": st.column_config.NumberColumn("Net GMV", format="₹%,.2f"),
+            },
+        )
+    else:
+        st.info(
+            "Per-store utilization drill-down and City × Week heatmap require the local DuckDB warehouse. "
+            "Weekly night summary is shown in the chart above."
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -462,13 +612,16 @@ elif page == "Data Quality & Audit":
     st.caption("Raw files remain untouched in `data/raw/`. Every cleaning rule is unit-tested and auditable.")
 
     audit = load_json_report("cleaning/cleaning_audit.json")
-    s = audit["summary"]
-    exp_raw = load_json_report("exploration/exploration_summary.json")["findings"]
+    exp_raw_json = load_json_report("exploration/exploration_summary.json")
+    if not isinstance(audit, dict) or "summary" not in audit:
+        _show_missing_report("reports/cleaning/cleaning_audit.json")
+        st.stop()
 
+    s = audit["summary"]
     render_kpi_grid(
         [
             kpi_card("Raw Transaction Rows", f"{s['raw_rows']:,}", "9 input files verified"),
-            kpi_card("Semantic Duplicates", f"{s['total_duplicates_removed']:,}", "1,133 exact + 2,569 post-norm", "neg"),
+            kpi_card("Semantic Duplicates", f"{s['total_duplicates_removed']:,}", f"{s['exact_raw_duplicates']:,} exact + {s['additional_duplicates_after_normalization']:,} post-norm", "neg"),
             kpi_card("UTC → IST Rows Fixed", f"{s['raw_utc_rows']:,}", f"{s['night_class_changed_by_tz']:,} night · {s['launch_class_changed_by_tz']} launch flips", "neg"),
             kpi_card("Valid Linked Refunds", f"{s['valid_linked_refunds']:,}", "0 direct match → 100% via -R strip", "pos"),
         ],
@@ -509,7 +662,7 @@ elif page == "Data Quality & Audit":
         )
         fig_dup = px.bar(dup_df, x="Category", y="Count", text="Count", color="Category", color_discrete_sequence=[AMBER, CORAL])
         fig_dup.update_traces(textposition="outside")
-        fig_dup.update_yaxes(range=[0, 3100])
+        fig_dup.update_yaxes(range=[0, max(dup_df["Count"].max() * 1.25, 100)])
         fig_dup.update_layout(showlegend=False)
         st.plotly_chart(style_fig(fig_dup, 340), use_container_width=True)
 
@@ -528,14 +681,18 @@ elif page == "Data Quality & Audit":
         },
     )
 
-    st.markdown('<div class="section-title">Raw City Spelling Variations Normalized (102,359 rows)</div>', unsafe_allow_html=True)
-    city_raw_df = pd.DataFrame(list(exp_raw["city_raw_counts"].items()), columns=["Raw City String", "Row Count"]).sort_values("Row Count", ascending=False)
-    st.dataframe(
-        city_raw_df,
-        use_container_width=True,
-        hide_index=True,
-        column_config={"Row Count": st.column_config.NumberColumn("Row Count", format="%d")},
-    )
+    if isinstance(exp_raw_json, dict) and "findings" in exp_raw_json:
+        exp_raw = exp_raw_json["findings"]
+        st.markdown(f'<div class="section-title">Raw City Spelling Variations Normalized ({exp_raw["non_canonical_city_rows"]:,} rows)</div>', unsafe_allow_html=True)
+        city_raw_df = pd.DataFrame(list(exp_raw["city_raw_counts"].items()), columns=["Raw City String", "Row Count"]).sort_values("Row Count", ascending=False)
+        st.dataframe(
+            city_raw_df,
+            use_container_width=True,
+            hide_index=True,
+            column_config={"Row Count": st.column_config.NumberColumn("Row Count", format="%d")},
+        )
+    else:
+        _show_missing_report("reports/exploration/exploration_summary.json")
 
 
 # ---------------------------------------------------------------------------
@@ -543,20 +700,27 @@ elif page == "Data Quality & Audit":
 # ---------------------------------------------------------------------------
 elif page == "Experiment (A/B Test)":
     st.markdown("## Free-Delivery Experiment — Intention-to-Treat Analysis (M4)")
-    st.caption("All 42,000 assigned users (`21,098` `free_delivery` vs `20,902` `control`, assigned 28 Sep 2026)")
 
     exp = load_json_report("experiment/experiment_summary.json")
     city_eff = load_csv_report("experiment/city_treatment_effects.csv")
     wk_nov = load_csv_report("experiment/weekly_novelty_effects.csv")
+    if not isinstance(exp, dict) or city_eff is None or wk_nov is None:
+        _show_missing_report("reports/experiment/*")
+        st.stop()
 
     srm = exp["srm"]
     cb = exp["city_balance"]
     comp = exp["compliance"]
+    n_tot = srm["n_free_delivery"] + srm["n_control"]
+    st.caption(
+        f"All {n_tot:,} assigned users (`{srm['n_free_delivery']:,}` `free_delivery` vs `{srm['n_control']:,}` `control`, assigned 28 Sep 2026)"
+    )
+
     st.markdown(
         f'<span class="badge badge-pass">SRM PASS (p={srm["p_value"]:.3f})</span>'
         f'<span class="badge badge-pass">City Balance PASS (p={cb["p_value"]:.3f})</span>'
         f'<span class="badge badge-pass">Compliance: {comp["free_delivery_zero_fee_pct"]:.0f}% vs {comp["control_zero_fee_pct"]:.0f}%</span>'
-        f'<span class="badge badge-neg">NOVELTY DECAY TO 0% BY W16</span>',
+        f'<span class="badge badge-neg">NOVELTY DECAY TO {wk_nov.iloc[-1]["pct_lift"]:+.2f}% BY W{int(wk_nov.iloc[-1]["week_num"])}</span>',
         unsafe_allow_html=True,
     )
 
@@ -614,7 +778,6 @@ elif page == "Experiment (A/B Test)":
                 name="Order Lift % (95% CI)",
             )
         )
-        # Place percentage labels just above the upper CI whisker so they never collide with error bars
         fig_nov.add_trace(
             go.Scatter(
                 x=[f"W{int(w)}" for w in wk_nov["week_num"]],
@@ -639,11 +802,14 @@ elif page == "Experiment (A/B Test)":
         fig_ce.update_layout(barmode="group")
         st.plotly_chart(style_fig(fig_ce, 360), use_container_width=True)
 
+    last_wk = wk_nov.iloc[-1]
+    first_wk = wk_nov.iloc[0]
     st.markdown(
-        '<div class="callout callout-risk"><strong>Key Experiment Recommendation:</strong> '
-        "Free delivery drives repeat frequency among existing night buyers during launch weeks (+36.6% in W9), "
-        "not new buyer conversion (p = 0.377). By Week 16 the lift evaporates to <strong>−0.03% (p = 0.994)</strong> "
-        "while subsidizing <strong>−₹2.17/user/week</strong>. Replace blanket free delivery with a minimum-order threshold (e.g., ₹600+) or targeted reactivation.</div>",
+        f'<div class="callout callout-risk"><strong>Key Experiment Recommendation:</strong> '
+        f"Free delivery drives repeat frequency among existing night buyers during launch weeks ({first_wk['pct_lift']:+.1f}% in W{int(first_wk['week_num'])}), "
+        f"not new buyer conversion (p = {o_conv['p_value']:.3f}). By W{int(last_wk['week_num'])} the lift evaporates to "
+        f"<strong>{last_wk['pct_lift']:+.2f}% (p = {last_wk['p_value']:.3f})</strong> while subsidizing "
+        f"<strong>₹{last_wk['cm_var_diff_per_user']:+.2f}/user/week</strong>. Replace blanket free delivery with a minimum-order threshold or targeted reactivation.</div>",
         unsafe_allow_html=True,
     )
 
@@ -679,6 +845,9 @@ elif page == "12 Business Questions":
 
     qs = load_json_report("questions/answers_table.json")
     q_df = load_csv_report("questions/answers_table.csv")
+    if not isinstance(qs, list) or q_df is None:
+        _show_missing_report("reports/questions/answers_table.*")
+        st.stop()
 
     search = st.text_input("Filter questions by keyword", placeholder="e.g. refund, margin, city, UTC, experiment...")
     filtered_qs = [q for q in qs if not search or search.lower() in q["question"].lower() or search.lower() in q["exact_answer"].lower()]
@@ -696,7 +865,9 @@ elif page == "12 Business Questions":
         with st.expander(f"Q{item['question_number']}: {item['question']}  —  **{item['exact_answer']}**", expanded=(item["question_number"] in (6, 7, 12))):
             st.markdown(f"**Exact Answer:** {item['exact_answer']}")
             st.markdown(f"**Explanation:** {item['calculation_explanation']}")
-            st.markdown('<span class="badge badge-pass">Pandas Validation: PASS</span>', unsafe_allow_html=True)
+            badge = "PASS" if item.get("pandas_validated") else "CHECK"
+            badge_cls = "badge-pass" if badge == "PASS" else "badge-warn"
+            st.markdown(f'<span class="badge {badge_cls}">Pandas Validation: {badge}</span>', unsafe_allow_html=True)
             st.code(item["sql_query"], language="sql")
 
 
@@ -709,6 +880,9 @@ elif page == "Customer Behavior":
 
     beh = load_json_report("behavior/customer_behavior_summary.json")
     segs = load_csv_report("behavior/customer_day_night_segments.csv")
+    if not isinstance(beh, dict) or segs is None:
+        _show_missing_report("reports/behavior/*")
+        st.stop()
 
     render_kpi_grid(
         [
@@ -740,8 +914,10 @@ elif page == "Customer Behavior":
     st.plotly_chart(style_fig(fig_seg, 350), use_container_width=True)
 
     st.markdown(
-        '<div class="callout"><strong>Disciplined Conclusion:</strong> There is <strong>no statistically significant evidence</strong> '
-        "that night ordering drives higher daytime order frequency (DiD Δ = −0.053 orders/user, p = 0.089; randomized experiment day Δ = +0.039, p = 0.125). "
+        f'<div class="callout"><strong>Disciplined Conclusion:</strong> There is <strong>no statistically significant evidence</strong> '
+        f"that night ordering drives higher daytime order frequency (DiD Δ = {beh['did_day_order_delta']['diff']:+.3f} orders/user, "
+        f"p = {beh['did_day_order_delta']['p_value']:.3f}; randomized experiment day Δ = {beh['randomized_exp_day_delta_diff']['diff']:+.3f}, "
+        f"p = {beh['randomized_exp_day_delta_diff']['p_value']:.3f}). "
         'Night Owl therefore cannot be justified on an unsupported "daytime halo" narrative.</div>',
         unsafe_allow_html=True,
     )
@@ -771,9 +947,13 @@ elif page == "Demand Forecast":
 
     fc_sum = load_json_report("forecast/forecast_summary.json")
     fc_df = load_csv_report("forecast/daily_night_forecast.csv")
-    fc_df["date"] = pd.to_datetime(fc_df["date"])
+    if not isinstance(fc_sum, dict) or fc_df is None or fc_df.empty:
+        _show_missing_report("reports/forecast/*")
+        st.stop()
 
-    scope = st.selectbox("Select Forecast Scope", ["All Cities"] + opts["cities"])
+    fc_df["date"] = pd.to_datetime(fc_df["date"])
+    city_scopes = sorted(fc_sum.get("city_backtests", {}).keys())
+    scope = st.selectbox("Select Forecast Scope", ["All Cities"] + city_scopes)
     sub = fc_df[fc_df["city"] == scope]
     hist = sub[sub["series_type"] == "history"]
     fut = sub[sub["series_type"] == "forecast"]
@@ -848,7 +1028,20 @@ elif page == "Demand Forecast":
 # ---------------------------------------------------------------------------
 elif page == "Ask the Data":
     st.markdown("## Ask the Data (Validated Read-Only SQL)")
-    st.caption("Ask business questions in plain English. Optional `OPENAI_API_KEY` env var enables LLM SQL generation; otherwise uses the built-in deterministic SQL intent engine.")
+
+    if not DB_AVAILABLE:
+        st.warning(
+            "Live SQL execution is unavailable in **Report-Backed Fallback Mode** because "
+            "`data/warehouse/zippto_night_owl.duckdb` is not present in this deployment. "
+            "To inspect all pre-verified SQL queries and answers, open **12 Business Questions** in the sidebar."
+        )
+        st.caption("Dataset privacy note: raw data and generated DuckDB warehouses are intentionally excluded from Git.")
+        st.stop()
+
+    st.caption(
+        "Ask business questions in plain English. Optional `OPENAI_API_KEY` env var enables LLM SQL generation; "
+        "otherwise uses the built-in deterministic SQL intent engine."
+    )
 
     suggestions = [
         "What is the net GMV by city since launch?",
@@ -860,7 +1053,6 @@ elif page == "Ask the Data":
         "What is the refund rate night vs day?",
         "What promo codes were used most?",
     ]
-    # 2-column layout keeps every prompt label fully readable with no ellipsis truncation
     c_left, c_right = st.columns(2)
     clicked_q = None
     for idx, q in enumerate(suggestions):
@@ -885,7 +1077,6 @@ elif page == "Ask the Data":
             st.markdown(f'<span class="badge badge-pass">Engine: {r["engine"]}</span>', unsafe_allow_html=True)
             st.write(r["explanation"])
             df_out = r["data"].copy()
-            # Friendly column config for wide/numeric columns so rightmost values never clip
             col_cfg = {}
             for col in df_out.columns:
                 if pd.api.types.is_float_dtype(df_out[col]):
