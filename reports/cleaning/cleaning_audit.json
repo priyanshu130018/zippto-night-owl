@@ -1,0 +1,90 @@
+{
+  "steps": [
+    {
+      "step": "1_raw_load",
+      "description": "Original raw order rows",
+      "rows_before": 340249,
+      "rows_removed": 0,
+      "rows_after": 340249
+    },
+    {
+      "step": "2_normalize_city",
+      "description": "Normalized 102,359 rows with non-canonical city spellings",
+      "rows_before": 340249,
+      "rows_removed": 0,
+      "rows_after": 340249
+    },
+    {
+      "step": "3_normalize_timestamps",
+      "description": "Converted 102,224 UTC rows to IST (17,710 night flips, 201 launch flips)",
+      "rows_before": 340249,
+      "rows_removed": 0,
+      "rows_after": 340249
+    },
+    {
+      "step": "4_deduplicate_semantic",
+      "description": "Removed 3,702 semantic duplicate rows (1,133 exact raw + 2,569 revealed after normalization)",
+      "rows_before": 340249,
+      "rows_removed": 3702,
+      "rows_after": 336547
+    },
+    {
+      "step": "5_remove_test_orders",
+      "description": "Removed 900 unique test order rows (917 raw test rows)",
+      "rows_before": 336547,
+      "rows_removed": 900,
+      "rows_after": 335647
+    },
+    {
+      "step": "6_split_statuses_and_link_refunds",
+      "description": "Isolated 316,981 delivered orders; excluded 8,661 cancelled orders and separated 10,005 refund rows (10,005 linked to delivered via -R strip)",
+      "rows_before": 335647,
+      "rows_removed": 18666,
+      "rows_after": 316981
+    }
+  ],
+  "summary": {
+    "raw_rows": 340249,
+    "exact_raw_duplicates": 1133,
+    "additional_duplicates_after_normalization": 2569,
+    "total_duplicates_removed": 3702,
+    "conflicting_duplicate_order_ids": 0,
+    "raw_test_rows": 917,
+    "unique_test_rows_removed": 900,
+    "rows_after_dedup": 336547,
+    "rows_after_dedup_and_test_removal": 335647,
+    "non_canonical_city_rows": 102359,
+    "raw_utc_rows": 102224,
+    "night_class_changed_by_tz": 17710,
+    "launch_class_changed_by_tz": 201,
+    "delivered_orders": 316981,
+    "cancelled_orders": 8661,
+    "refund_rows": 10005,
+    "valid_linked_refunds": 10005,
+    "unmatched_refunds": 0,
+    "delivered_post_launch": 173726,
+    "delivered_night_post_launch": 29343,
+    "delivered_day_post_launch": 144383,
+    "delivered_max_week_num": 16,
+    "delivered_date_min": "2026-08-03",
+    "delivered_date_max": "2026-11-22",
+    "week_17_delivered_rows": 0
+  },
+  "refund_audit": {
+    "total_refund_rows_after_dedup_no_test": 10005,
+    "valid_linked_refunds_to_delivered": 10005,
+    "refunds_linked_to_cancelled": 0,
+    "unmatched_refunds": 0,
+    "refund_count_max_per_order": 1,
+    "total_refund_gmv_abs_all": 3374553.4499999997,
+    "total_refund_gmv_abs_post_launch_orders": 1882781.03,
+    "refund_amount_equals_order_gmv_exact_pct": 0.6596701649175413
+  },
+  "fk_checks_on_delivered": {
+    "missing_customer_fk": 0,
+    "missing_store_fk": 0,
+    "missing_rider_fk": 0,
+    "null_delivered_minutes": 0,
+    "negative_gmv": 0
+  }
+}
