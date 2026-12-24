@@ -1,0 +1,115 @@
+{
+  "n_users": 42000,
+  "n_night_users": 8968,
+  "n_non_night_users": 33032,
+  "pre_day_orders": {
+    "night_users_mean": 3.4539473684210527,
+    "non_night_users_mean": 3.399128118188423,
+    "diff": 0.05481925023262946,
+    "ci_low": -0.01617312776052858,
+    "ci_high": 0.1258116282257875,
+    "t_stat": 1.5134826229698761,
+    "p_value": 0.1301793017696079
+  },
+  "post_day_orders": {
+    "night_users_mean": 3.4391168599464765,
+    "non_night_users_mean": 3.437303221118915,
+    "diff": 0.001813638827561359,
+    "ci_low": -0.06943824966175013,
+    "ci_high": 0.07306552731687285,
+    "t_stat": 0.04988965453952157,
+    "p_value": 0.9602110190431954
+  },
+  "did_day_order_delta": {
+    "night_users_mean": -0.014830508474576272,
+    "non_night_users_mean": 0.038175102930491644,
+    "diff": -0.05300561140506792,
+    "ci_low": -0.11406921526768163,
+    "ci_high": 0.008057992457545786,
+    "t_stat": -1.7013571388232551,
+    "p_value": 0.08889780166648438
+  },
+  "pre_day_gmv": {
+    "night_users_mean": 1991.0788927297053,
+    "non_night_users_mean": 1960.8684079074837,
+    "diff": 30.210484822221588,
+    "ci_low": -12.346386702270657,
+    "ci_high": 72.76735634671383,
+    "t_stat": 1.3913746036871255,
+    "p_value": 0.16413349259196333
+  },
+  "post_day_gmv": {
+    "night_users_mean": 1976.5446788581623,
+    "non_night_users_mean": 1978.0212672559937,
+    "diff": -1.4765883978313923,
+    "ci_low": -44.07498003114584,
+    "ci_high": 41.12180323548306,
+    "t_stat": -0.06793949604158675,
+    "p_value": 0.9458347472318966
+  },
+  "did_day_gmv_delta": {
+    "night_users_mean": -14.534213871543265,
+    "non_night_users_mean": 17.152859348510535,
+    "diff": -31.6870732200538,
+    "ci_low": -70.57064096236098,
+    "ci_high": 7.196494522253378,
+    "t_stat": -1.5972470407783703,
+    "p_value": 0.11023272689513786
+  },
+  "corr_pre_day_vs_post_night": {
+    "r": 0.008213766206434294,
+    "p_value": 0.09231713667921779
+  },
+  "corr_day_delta_vs_post_night": {
+    "r": -0.008761505367843777,
+    "p_value": 0.07256527011113278
+  },
+  "randomized_exp_day_delta_diff": {
+    "treat_mean": 0.04635510474926533,
+    "ctrl_mean": 0.007176346761075495,
+    "diff": 0.03917875798818984,
+    "p_value": 0.12516505201197387
+  },
+  "segments": [
+    {
+      "night_segment": "Non-night (0)",
+      "users": 33032,
+      "pre_day_orders_mean": 3.399128118188423,
+      "post_day_orders_mean": 3.437303221118915,
+      "day_delta_mean": 0.038175102930491644,
+      "pre_day_gmv_mean": 1960.8684079074837,
+      "post_day_gmv_mean": 1978.0212672559942,
+      "post_night_orders_mean": 0.0
+    },
+    {
+      "night_segment": "One-time night (1)",
+      "users": 1281,
+      "pre_day_orders_mean": 3.339578454332553,
+      "post_day_orders_mean": 3.4254488680718187,
+      "day_delta_mean": 0.0858704137392662,
+      "pre_day_gmv_mean": 1929.8184309133492,
+      "post_day_gmv_mean": 1966.822295081967,
+      "post_night_orders_mean": 1.0
+    },
+    {
+      "night_segment": "Moderate night (2-3)",
+      "users": 4116,
+      "pre_day_orders_mean": 3.47910592808552,
+      "post_day_orders_mean": 3.4477648202138,
+      "day_delta_mean": -0.03134110787172012,
+      "pre_day_gmv_mean": 2004.017896015549,
+      "post_day_gmv_mean": 1978.9394412050535,
+      "post_night_orders_mean": 2.500485908649174
+    },
+    {
+      "night_segment": "Power night (4+)",
+      "users": 3571,
+      "pre_day_orders_mean": 3.465975917110053,
+      "post_day_orders_mean": 3.43405208625035,
+      "day_delta_mean": -0.03192383085970316,
+      "pre_day_gmv_mean": 1998.1407000840102,
+      "post_day_gmv_mean": 1977.272075049006,
+      "post_night_orders_mean": 4.976197143657239
+    }
+  ]
+}
