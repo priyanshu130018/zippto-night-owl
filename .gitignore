@@ -1,7 +1,9 @@
 # Raw data (excluded from Git pending data-sharing confirmation)
 data/raw/
 data/cleaned/
-data/warehouse/
+
+data/warehouse/*
+!data/warehouse/zippto_night_owl.duckdb
 
 # Secrets & environment variables
 .env
